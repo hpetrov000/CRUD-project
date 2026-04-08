@@ -1,5 +1,6 @@
 package com.task.user_management;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -8,7 +9,14 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/users")
 public class UserController {
+
+
     private UserRepository userRepository;
+
+    public UserController(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
 
     @GetMapping
     public List<User> getUsers() {
@@ -30,11 +38,12 @@ public class UserController {
         userRepository.deleteById(id);
     }
 
-    @PutMapping
+    @PutMapping("/{id}")
     public User updateUser(@RequestBody User updated, @PathVariable Integer id) {
         User user = userRepository.findById(id).orElseThrow();
         user.setFirstName(updated.getFirstName());
         user.setLastName(updated.getLastName());
+        user.setUsername(updated.getUsername());
         user.setEmail(updated.getEmail());
         user.setPassword(updated.getPassword());
         user.setPhone(updated.getPhone());
