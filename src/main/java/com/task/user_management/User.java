@@ -7,10 +7,25 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "users")
 public class User {
-    private String username;
-
     @Id
     private Integer id;
+
+    private String username;
+    private String email;
+    private String password;
+    private String firstName;
+    private String lastName;
+    private String phone;
+    private String address;
+    private String bio;
+    private String occupation;
+    private String profilePicUrl;
+    private String gender;
+    private String nationality;
+    private String socialMediaLinks;
+    private String interests;
+    private String preferredLanguage;
+    private String educationLevel;
 
     public User() {}
 
@@ -38,21 +53,6 @@ public class User {
         this.educationLevel = educationLevel;
     }
 
-    private String email;
-    private String password;
-    private String firstName;
-    private String lastName;
-    private String phone;
-    private String address;
-    private String bio;
-    private String occupation;
-    private String profilePicUrl;
-    private String gender;
-    private String nationality;
-    private String socialMediaLinks;
-    private String interests;
-    private String preferredLanguage;
-    private String educationLevel;
 
     public String getUsername() {
         return username;

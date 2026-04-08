@@ -30,4 +30,25 @@ public class UserController {
         userRepository.deleteById(id);
     }
 
+    @PutMapping
+    public User updateUser(@RequestBody User updated, @PathVariable Integer id) {
+        User user = userRepository.findById(id).orElseThrow();
+        user.setFirstName(updated.getFirstName());
+        user.setLastName(updated.getLastName());
+        user.setEmail(updated.getEmail());
+        user.setPassword(updated.getPassword());
+        user.setPhone(updated.getPhone());
+        user.setAddress(updated.getAddress());
+        user.setGender(updated.getGender());
+        user.setBio(updated.getBio());
+        user.setInterests(updated.getInterests());
+        user.setEducationLevel(updated.getEducationLevel());
+        user.setOccupation(updated.getOccupation());
+        user.setNationality(updated.getNationality());
+        user.setProfilePicUrl(updated.getProfilePicUrl());
+        user.setSocialMediaLinks(updated.getSocialMediaLinks());
+        user.setNationality(updated.getNationality());
+        return userRepository.save(user);
+    }
+
 }
